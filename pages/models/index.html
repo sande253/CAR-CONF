@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Lineup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/styles/theme.css">
+  <link rel="stylesheet" href="/pages/models/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <img src="/Stellantis.svg.png" alt="Stellantis">
+        <div class="brand-caption">
+          <span class="eyebrow">Vehicle lineup</span>
+          <strong id="brandTitle">Model selection</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="ghost-button" href="/">Home</a>
+        <a class="ghost-button" href="/brands">Back to brands</a>
+        <button class="pill-button" id="themeToggle">Adaptive mode</button>
+      </div>
+    </header>
+
+    <section class="page-card model-frame">
+      <div class="model-header">
+        <div>
+          <span class="eyebrow">AI recommendations</span>
+          <h1 class="section-title">Choose the model that fits the story you want to sell.</h1>
+        </div>
+        <div class="chip-row" id="recommendationFilters"></div>
+      </div>
+      <div class="model-carousel" id="modelCarousel"></div>
+    </section>
+
+    <footer class="page-footer">
+      <span id="brandMeta">Performance, delivery, and trim intelligence</span>
+      <span>Select a model to open the immersive configurator</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/pages/models/script.js"></script>
+</body>
+</html>

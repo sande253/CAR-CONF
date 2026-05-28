@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Automotive Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="/shared/styles/theme.css">
+  <link rel="stylesheet" href="/pages/configurator/style.css">
+</head>
+<body>
+  <main class="page-shell configurator-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <img src="/Stellantis.svg.png" alt="Stellantis">
+        <div class="brand-caption">
+          <span class="eyebrow">Premium AI configurator</span>
+          <strong id="configHeaderTitle">Vehicle configuration studio</strong>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="ghost-button" href="/">Home</a>
+        <a class="ghost-button" href="/brands">Brands</a>
+        <a class="ghost-button" href="/models">Change model</a>
+        <button class="pill-button" id="themeToggle">Adaptive mode</button>
+      </div>
+    </header>
+
+    <section class="config-grid">
+      <aside class="page-card left-rail">
+        <div class="left-scroll">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow" id="brandEyebrow">Brand</span>
+              <h1 class="panel-title" id="vehicleTitle">Vehicle name</h1>
+              <p class="panel-subtitle" id="vehicleTrim">Trim</p>
+            </div>
+            <span class="chip" id="countryChip">US</span>
+          </div>
+
+          <section class="rail-section">
+            <h3>Exterior color</h3>
+            <div class="selector-grid" id="colorSelector"></div>
+          </section>
+
+          <section class="rail-section">
+            <h3>Interior material</h3>
+            <div class="selector-grid two-column" id="materialSelector"></div>
+          </section>
+
+          <section class="rail-section spec-stack" id="primarySpecs"></section>
+
+          <section class="rail-section pricing-card">
+            <span class="eyebrow">MSRP</span>
+            <strong id="msrpValue"></strong>
+            <div class="pricing-row">
+              <span>Finance estimate</span>
+              <span id="financeValue"></span>
+            </div>
+            <div class="pricing-row">
+              <span>Lease estimate</span>
+              <span id="leaseValue"></span>
+            </div>
+          </section>
+
+          <section class="rail-section">
+            <details open class="spec-accordion">
+              <summary>Vehicle specs</summary>
+              <div class="accordion-body" id="specAccordion"></div>
+            </details>
+          </section>
+
+          <section class="rail-section">
+            <h3>Environment</h3>
+            <div class="selector-grid triple" id="environmentSelector"></div>
+          </section>
+
+          <section class="rail-section">
+            <h3>Camera controls</h3>
+            <div class="camera-grid" id="cameraControls"></div>
+          </section>
+
+          <section class="rail-section action-stack">
+            <button class="secondary-button" id="saveBuildBtn">Save configuration</button>
+            <button class="secondary-button" id="compareBtn">Compare trims</button>
+            <button class="secondary-button" id="shareBtn">Export / share build</button>
+          </section>
+        </div>
+      </aside>
+
+      <section class="page-card stage-card" id="stageCard">
+        <div class="stage-topbar">
+          <div class="tab-row" id="topTabs"></div>
+          <div class="chip-row">
+            <button class="chip prompt-action" data-focus="Show me sporty trims">Show me sporty trims</button>
+            <button class="chip prompt-action" data-focus="Compare wheel options">Compare wheel options</button>
+            <button class="chip prompt-action" data-focus="Highlight aerodynamic elements">Highlight aerodynamic elements</button>
+          </div>
+        </div>
+
+        <div class="stage-view env-studio" id="stageView">
+          <div class="stage-glow"></div>
+          <div class="stage-hotspots" id="stageHotspots"></div>
+          <model-viewer
+            id="vehicleViewer"
+            src="/2021_jeep_grand_commander_k8_fixed.glb"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            camera-controls
+            interaction-prompt="none"
+            shadow-intensity="1.1"
+            exposure="1.05"
+            environment-image="neutral"
+            camera-orbit="-32deg 76deg 12.4m"
+            camera-target="0m 0.62m 0m"
+            field-of-view="24deg">
+          </model-viewer>
+          <div class="stage-placeholder hidden" id="stagePlaceholder"></div>
+        </div>
+
+        <div class="stage-bottom">
+          <div class="floating-controls">
+            <button class="ghost-button" data-stage-action="rotate">Rotate</button>
+            <button class="ghost-button" data-stage-action="zoom">Zoom</button>
+            <button class="ghost-button" data-stage-action="fullscreen">Fullscreen</button>
+            <button class="ghost-button" data-stage-action="reset">Reset camera</button>
+            <button class="ghost-button" data-stage-action="screenshot">Screenshot</button>
+            <button class="ghost-button" data-stage-action="ar">Open AR</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="page-card copilot-card">
+        <div class="copilot-header">
+          <div>
+            <span class="eyebrow">AI Copilot</span>
+            <h2>Sales intelligence</h2>
+          </div>
+          <div class="copilot-header-actions">
+            <select id="languageSelect" class="language-select"></select>
+            <button class="pill-button" id="voiceBtn">Voice</button>
+          </div>
+        </div>
+
+        <div class="memory-strip" id="memoryStrip"></div>
+
+        <div class="copilot-messages" id="messages">
+          <div class="intro-card">
+            <h3>Your AI automotive sales consultant is ready.</h3>
+            <p>
+              Ask about trims, regulations, financing, packages, family use, EV suitability,
+              or market-specific recommendations for the current build.
+            </p>
+          </div>
+        </div>
+
+        <div class="suggested-prompts" id="suggestedPrompts"></div>
+
+        <div class="copilot-input">
+          <textarea id="chatInput" rows="2" placeholder="Ask the Copilot to recommend, compare, or explain..."></textarea>
+          <button class="primary-button" id="sendBtn">Send</button>
+        </div>
+        <div class="copilot-footnote" id="copilotStatus">Copilot is ready.</div>
+      </aside>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script type="module" src="/pages/configurator/script.js"></script>
+</body>
+</html>

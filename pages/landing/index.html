@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellantis - Design Your Perfect Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/styles/theme.css">
+  <link rel="stylesheet" href="/pages/landing/style.css">
+</head>
+<body>
+  <main class="landing-container">
+    <!-- Background Slideshow with Depth Layers -->
+    <div class="background-slideshow">
+      <div class="slide active" data-vehicle="dodge" style="background-image: url('/landing_page/dodge.jpg')"></div>
+      <div class="slide" data-vehicle="maserati" style="background-image: url('/landing_page/maserati.jpg')"></div>
+      <div class="slide" data-vehicle="opel" style="background-image: url('/landing_page/opel.jpg')"></div>
+      
+      <!-- Atmospheric Layers -->
+      <div class="atmosphere-layer">
+        <div class="light-rays"></div>
+      </div>
+      
+      <!-- Reflection Layer -->
+      <div class="reflection-layer"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="landing-header">
+      <div class="brand-logo">
+        <img src="/Stellantis.svg.png" alt="Stellantis">
+      </div>
+      <div class="header-actions">
+        <select class="language-selector" id="languageSelector">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="it">IT</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-micro-label">AI-POWERED AUTOMOTIVE EXPERIENCE</span>
+        <h1 class="hero-title">Design Your<br>Perfect Drive</h1>
+        <p class="hero-description">
+          AI-powered configuration. Localized for you.<br>
+          Built around your world.
+        </p>
+        <div class="hero-buttons">
+          <a href="/country" class="btn-primary">
+            <span>Start Configuring</span>
+            <div class="btn-shine"></div>
+          </a>
+          <a href="/brands" class="btn-secondary">
+            <span>Explore Brands</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Metadata -->
+    <div class="vehicle-metadata" id="vehicleMetadata">
+      <div class="metadata-content">
+        <h3 class="vehicle-name">DODGE CHARGER DAYTONA</h3>
+        <div class="vehicle-specs">
+          <span class="spec-item">670 HP</span>
+          <span class="spec-divider">•</span>
+          <span class="spec-item">0-100 IN 3.3S</span>
+          <span class="spec-divider">•</span>
+          <span class="spec-item">AWD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Floating Prompts -->
+    <div class="ai-prompts" id="aiPrompts">
+      <div class="ai-prompt">Show electric trims</div>
+      <div class="ai-prompt">Compare AWD</div>
+      <div class="ai-prompt">Best for families</div>
+    </div>
+
+    <!-- Features Glass Dock -->
+    <div class="features-dock">
+      <div class="dock-container">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <strong>AI Recommendations</strong>
+            <span>Personalized for you</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 7.61305 3.94821 5.32387 5.63604 3.63604C7.32387 1.94821 9.61305 1 12 1C14.3869 1 16.6761 1.94821 18.364 3.63604C20.0518 5.32387 21 7.61305 21 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <strong>Localized Showroom</strong>
+            <span>Country-specific inventory</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M21 16V8C20.9996 7.64927 20.9071 7.30481 20.7315 7.00116C20.556 6.69751 20.3037 6.44536 20 6.27L13 2.27C12.696 2.09446 12.3511 2.00205 12 2.00205C11.6489 2.00205 11.304 2.09446 11 2.27L4 6.27C3.69626 6.44536 3.44398 6.69751 3.26846 7.00116C3.09294 7.30481 3.00036 7.64927 3 8V16C3.00036 16.3507 3.09294 16.6952 3.26846 16.9988C3.44398 17.3025 3.69626 17.5546 4 17.73L11 21.73C11.304 21.9055 11.6489 21.9979 12 21.9979C12.3511 21.9979 12.696 21.9055 13 21.73L20 17.73C20.3037 17.5546 20.556 17.3025 20.7315 16.9988C20.9071 16.6952 20.9996 16.3507 21 16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3.27 6.96L12 12.01L20.73 6.96" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M12 22.08V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="feature-text">
+            <strong>Smart Configuration</strong>
+            <span>Real-time AI assistance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Explore More</span>
+    </div>
+  </main>
+
+  <script type="module" src="/pages/landing/script.js"></script>
+</body>
+</html>

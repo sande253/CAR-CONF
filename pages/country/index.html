@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/shared/styles/theme.css">
+  <link rel="stylesheet" href="/pages/country/style.css">
+</head>
+<body>
+  <main class="page-shell country-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <img src="/Stellantis.svg.png" alt="Stellantis">
+      </div>
+      <div class="topbar-actions">
+        <a class="ghost-button" href="/">Landing</a>
+        <button class="pill-button" id="themeToggle">Adaptive mode</button>
+      </div>
+    </header>
+
+    <section class="country-frame">
+      <div class="country-hero">
+        <div class="country-copy">
+          <span class="eyebrow">MARKET INTELLIGENCE</span>
+          <h1 class="section-title">Select your country</h1>
+          <p class="section-copy">
+            We'll personalize your showroom experience, inventory, pricing and offers.
+          </p>
+        </div>
+        <div class="globe-visual">
+          <div class="globe-sphere"></div>
+          <div class="globe-dots"></div>
+        </div>
+      </div>
+      <div class="country-grid" id="countryGrid"></div>
+      <button class="show-more-btn" id="showMoreBtn">
+        Show more countries
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 10L12 6H4L8 10Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </section>
+
+    <footer class="page-footer">
+      <span>Currency, language, inventory, and regulation data update per market</span>
+      <span>Then continue into brand discovery</span>
+    </footer>
+  </main>
+
+  <script type="module" src="/pages/country/script.js"></script>
+</body>
+</html>
